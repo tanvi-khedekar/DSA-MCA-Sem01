@@ -9,6 +9,7 @@ def quick_sort(arr):
     middle = [x for x in arr if x == pivot]   # collect elements equal to the pivot to handle duplicates
     right = [x for x in arr if x > pivot]     # collect all elements bigger than the pivot
     return quick_sort(left) + middle + quick_sort(right)
+
 arr = []      #creating an empty list
 n = int(input("Enter the number of elements in the array: "))
 for i in range(n):
