@@ -63,23 +63,24 @@ def merge_sort(arr):
     if len(arr) <= 1:
         return arr
     mid = len(arr) // 2
-    left = merge_sort(arr[:mid])
-    right = merge_sort(arr[mid:])
-    return merge(left, right)
+    left = merge_sort(arr[:mid])      #takes first half and sorts it
+    right = merge_sort(arr[mid:])     #takes the second half and sorts it
+    return merge(left, right)          # joins the two sorted halves
 
-def merge(left, right):
+def merge(left, right):       # takes 2 sorted lists
     merged = []
-    i, j = 0, 0
-    while i < len(left) and j < len(right):
-        if left[i] < right[j]:
-            merged.append(left[i])
-            i += 1
+    i, j = 0, 0           # i points to the current element of left, j of right
+    while i < len(left) and j < len(right):   # run till both lists have elements
+        if left[i] < right[j]:        # if left > right
+            merged.append(left[i])      # take it and
+            i += 1                    # move ahead in left
         else:
-            merged.append(right[j])
+            merged.append(right[j])     # otherwise, take right element and move ahead in right
             j += 1
-    merged.extend(left[i:])
-    merged.extend(right[j:])
+    merged.extend(left[i:])         # add whatever remains in left
+    merged.extend(right[j:])        # add whatever remains in right
     return merged
+
 arr = [28, 17, 44, 5, 10, 81, 11]
 sorted_arr = merge_sort(arr)
 print(sorted_arr)  

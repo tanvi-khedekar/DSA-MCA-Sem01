@@ -2,7 +2,7 @@
 # a. Create Bubble_Sort function to sort given array.
 # b. Create Binary_Search function to search any element in the data set.
 
-def bubble_sort(arr):
+def bubble_sort(arr):     # compares neighbours
     n = len(arr)
     for i in range(n):
         for j in range(0, n-i-1):
